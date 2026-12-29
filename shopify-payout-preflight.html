@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Shopify Payments Payout Preflight</title>
+  <style>
+    :root { color-scheme: light; --ink: #142c2b; --muted: #506562; --paper: #f3f6f2; --white: #fff; --line: #d7e0d9; --green: #175b4c; --mint: #ddf2e5; --amber: #70430c; --sand: #fff1d7; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    .shell { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
+    .top { background: #102c2a; color: #f3fbf6; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 19px; border-bottom: 1px solid #ffffff29; }
+    .brand, .privacy { display: inline-flex; align-items: center; gap: 10px; font-size: .86rem; font-weight: 650; }
+    .mark { width: 25px; height: 25px; background: #bddfcd; color: #102c2a; display: grid; place-items: center; border-radius: 7px; }
+    .privacy { color: #d0e8dc; }
+    .privacy::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #aee3c7; }
+    .hero { padding-block: 45px 50px; display: grid; grid-template-columns: 1fr minmax(230px, 30%); align-items: end; gap: 32px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { max-width: 16ch; font-size: clamp(2.55rem, 5.3vw, 4.6rem); line-height: .99; letter-spacing: -.063em; font-weight: 720; text-wrap: balance; }
+    .hero p { margin-top: 18px; max-width: 53ch; color: #d4e6e0; }
+    .hero-note { border-left: 1px solid #557772; padding: 4px 0 4px 19px; color: #d4e6e0; font-size: .89rem; max-width: 33ch; }
+    .hero-note strong { display: block; color: #f3fbf6; margin-bottom: 4px; }
+    main { padding-block: 28px 58px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .card h2 { font-size: 1.36rem; letter-spacing: -.035em; line-height: 1.2; }
+    .intro { margin-top: 5px; color: var(--muted); font-size: .9rem; }
+    .files { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+    .file { min-width: 0; padding: 13px; border: 1px solid var(--line); background: #f7f9f6; border-radius: 10px; }
+    .file label { display: block; font-size: .9rem; font-weight: 720; }
+    .file p { color: var(--muted); font-size: .77rem; margin-block: 3px 10px; overflow-wrap: anywhere; }
+    input[type=file] { width: 100%; color: var(--muted); font: inherit; font-size: .78rem; }
+    input::file-selector-button { font: inherit; font-weight: 700; color: var(--green); background: var(--white); border: 1px solid #b9cfc3; border-radius: 6px; margin-right: 6px; padding: 5px 7px; cursor: pointer; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    button { min-height: 41px; cursor: pointer; font: inherit; font-size: .86rem; font-weight: 700; padding: 7px 13px; border-radius: 8px; border: 1px solid #b9cfc3; background: var(--white); color: var(--green); }
+    button:hover, input::file-selector-button:hover { background: var(--mint); }
+    button.primary { background: var(--green); border-color: var(--green); color: var(--white); }
+    button.primary:hover { background: #12493e; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #237a63; outline-offset: 3px; }
+    #status { min-height: 1.4em; margin-top: 10px; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
+    #status[data-error] { color: #98351f; font-weight: 650; }
+    .guide { background: #e6f0e9; }
+    .guide dl { margin: 12px 0 0; font-size: .86rem; }
+    .guide dt { font-weight: 750; }
+    .guide dd { margin: 2px 0 10px; color: #375550; }
+    .guide dd:last-child { margin-bottom: 0; }
+    details { margin-top: 12px; padding-top: 10px; border-top: 1px solid #cddbd1; font-size: .82rem; color: #375550; }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    details p { margin-top: 6px; overflow-wrap: anywhere; }
+    code { font-family: ui-monospace, monospace; }
+    .report { margin-top: 20px; }
+    .report-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 25px; }
+    .stat { padding: 10px 13px; background: #edf4ef; border-radius: 8px; font-size: .82rem; color: #375550; }
+    .stat:first-child { background: var(--sand); color: var(--amber); }
+    .stat strong { display: block; font-size: 1.7rem; letter-spacing: -.06em; line-height: 1.2; }
+    h3 { font-size: 1.05rem; letter-spacing: -.02em; }
+    .exceptions { list-style: none; margin: 9px 0 24px; padding: 0; }
+    .exceptions li { border-top: 1px solid var(--line); padding: 9px 0; overflow-wrap: anywhere; }
+    .exception-meta { color: var(--muted); font-size: .82rem; }
+    .exception-flags { font-size: .9rem; color: var(--amber); }
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { border-collapse: collapse; width: 100%; text-align: left; font-size: .84rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf4ef; }
+    td { overflow-wrap: anywhere; }
+    .amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .month-note { color: var(--amber); }
+    .foot { border-top: 1px solid var(--line); padding-block: 18px; font-size: .82rem; color: var(--muted); }
+    [hidden] { display: none !important; }
+    @media (max-width: 950px) { .workspace { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) {
+      .shell { width: calc(100% - 28px); }
+      .hero { grid-template-columns: 1fr; gap: 19px; padding-block: 32px; }
+      .hero-note { max-width: none; }
+      main { padding-top: 14px; }
+      .workspace { gap: 12px; }
+      .card { padding: 15px; }
+      .files, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .file:last-child { grid-column: 1 / -1; }
+      .report { margin-top: 12px; }
+    }
+    @media (max-width: 380px) {
+      .files { grid-template-columns: 1fr; }
+      .privacy { font-size: .77rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="shell">
+      <div class="masthead">
+        <div class="brand"><span class="mark" aria-hidden="true">✓</span> Payments Preflight</div>
+        <div class="privacy">Runs offline</div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Shopify payout preflight</h1>
+          <p>Check historical Shopify Payments exports against bank activity. Find payout gaps, duplicate rows and month-end timing differences before reviewing the books.</p>
+        </div>
+        <div class="hero-note"><strong>Files stay in this browser.</strong> Use a one-time set of exports. The page runs without an account, uploads or a recurring sync.</div>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="workspace">
+      <section class="card" aria-labelledby="input-title">
+        <h2 id="input-title">Add your exports</h2>
+        <p class="intro">Choose all three UTF-8 CSV files, or try the synthetic sample.</p>
+        <div class="files">
+          <div class="file">
+            <label for="payout-file">Payout list</label>
+            <p id="payout-hint">Shopify Payments payout totals</p>
+            <input id="payout-file" type="file" accept=".csv,text/csv" aria-describedby="payout-hint">
+          </div>
+          <div class="file">
+            <label for="transaction-file">Transactions</label>
+            <p id="transaction-hint">Shopify Payments transaction detail</p>
+            <input id="transaction-file" type="file" accept=".csv,text/csv" aria-describedby="transaction-hint">
+          </div>
+          <div class="file">
+            <label for="bank-file">Bank activity</label>
+            <p id="bank-hint">Normalized CSV template</p>
+            <input id="bank-file" type="file" accept=".csv,text/csv" aria-describedby="bank-hint">
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="button" id="run">Run preflight</button>
+          <button type="button" id="demo">Try synthetic sample</button>
+          <button type="button" id="clear">Clear</button>
+        </div>
+        <p id="status" role="status" aria-atomic="true">Ready for your exports.</p>
+      </section>
+      <aside class="card guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">How matches work</h2>
+        <dl>
+          <dt>Transaction groups</dt>
+          <dd>Compare payout date, entity, currency, exact net and transaction arithmetic. The payout list has no payout ID; ambiguous or inconsistent evidence needs review.</dd>
+          <dt>Bank activity</dt>
+          <dd>Match exact signed amount and currency. A unique reference and a plausible 0–7 day bank date support an exact link when payout and transaction evidence agree. Date-window-only matches, failed or nonpositive payouts and other inconsistencies need review.</dd>
+          <dt>Month end</dt>
+          <dd>Compare transaction, payout and bank dates separately. Paid or deposited means sent. Verify receipt in your bank records.</dd>
+        </dl>
+        <details>
+          <summary>Bank template and supported currencies</summary>
+          <p><code>Date,Amount,Currency,Reference,Entity</code></p>
+          <p>Use YYYY-MM-DD and signed decimals such as <code>-12.00</code>. Reference values may be blank. Entity is optional. USD, EUR, GBP, CAD, AUD and INR are supported.</p>
+        </details>
+      </aside>
+    </div>
+
+    <section class="card report" id="report" aria-labelledby="report-title" hidden>
+      <div class="report-head">
+        <div>
+          <h2 id="report-title">Preflight results</h2>
+          <p class="intro" id="report-source"></p>
+        </div>
+        <button type="button" id="download">Download JSON</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <h3>Review items</h3>
+      <ul class="exceptions" id="exceptions"></ul>
+      <h3>Payout timeline</h3>
+      <p class="intro">A transaction month reflects the date recorded in the export. Month changes are highlighted.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Payout timeline table">
+        <table>
+          <thead><tr><th scope="col">Payout date / line</th><th scope="col">Total / entity</th><th scope="col">Status</th><th scope="col">Transaction month / ID</th><th scope="col">Bank date / match</th></tr></thead>
+          <tbody id="timeline"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="shell foot">Independent demo for export review. No accounting or tax advice, journal creation, automatic transaction deduplication, or QBO/Xero integration. Downloaded JSON contains source order and bank references; review and redact before sharing.</footer>
+  <script src="reconciliation/engine.js"></script>
+  <script src="reconciliation/fixtures/demo.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const byId = (id) => document.getElementById(id);
+      const inputs = ['payout-file', 'transaction-file', 'bank-file'].map(byId);
+      const report = byId('report');
+      const status = byId('status');
+      const run = byId('run');
+      const timeline = byId('timeline');
+      const stats = byId('stats');
+      const exceptions = byId('exceptions');
+      const matchLabels = {
+        'exact-reference': 'Exact reference', 'date-candidate': 'Date candidate',
+        ambiguous: 'Ambiguous bank rows', unmatched: 'Unmatched', 'not-checked': 'Bank check skipped',
+        'reference-review': 'Reference / evidence needs review', 'candidate-review': 'Date candidate / evidence needs review',
+      };
+      let currentReport = null;
+      let runVersion = 0;
+
+      function add(parent, tag, value, className) {
+        const node = document.createElement(tag);
+        if (value !== undefined) node.textContent = value;
+        if (className) node.className = className;
+        parent.append(node);
+        return node;
+      }
+
+      function reset(message) {
+        runVersion++;
+        currentReport = null;
+        report.hidden = true;
+        byId('report-source').textContent = '';
+        for (const node of [stats, exceptions, timeline]) node.replaceChildren();
+        status.removeAttribute('data-error');
+        status.textContent = message;
+        run.disabled = false;
+      }
+
+      function render(result, source) {
+        currentReport = { source, ...result };
+        const { counts } = result;
+        byId('report-source').textContent =
+          `${source} · ${counts.payoutRows} payouts · ${counts.transactionRows} transactions · ${counts.bankRows} bank rows`;
+        for (const [label, value] of [
+          ['Review items', counts.reviewItems], ['Exact bank references', counts.exactBankReferences],
+          ['Bank date candidates', counts.bankDateCandidates], ['Payouts crossing months', counts.monthBoundaries],
+        ]) {
+          const stat = add(stats, 'div', undefined, 'stat');
+          add(stat, 'strong', String(value));
+          add(stat, 'span', label);
+        }
+        for (const item of result.exceptions) {
+          const row = add(exceptions, 'li');
+          add(row, 'strong', `${item.source} · ${item.label}`);
+          add(row, 'div', item.detail, 'exception-meta');
+          add(row, 'div', item.flags.join(' · '), 'exception-flags');
+        }
+        if (!result.exceptions.length) add(exceptions, 'li', 'No review items in these files.');
+        const groupByPayout = new Map(result.groups.filter((group) => group.payoutLine !== null)
+          .map((group) => [group.payoutLine, group]));
+        const bankByLine = new Map(result.bank.map((row) => [row.line, row]));
+        for (const payout of result.payouts) {
+          const row = add(timeline, 'tr');
+          const dateCell = add(row, 'td', payout.date);
+          add(dateCell, 'div', `CSV line ${payout.line}`, 'exception-meta');
+          const amount = add(row, 'td');
+          add(amount, 'span', `${payout.currency} ${PayoutPreflight.formatMinor(payout.totalMinor)}`, 'amount');
+          add(amount, 'div', payout.entity || 'No entity ID', 'exception-meta');
+          add(row, 'td', payout.status || 'Blank');
+          const group = groupByPayout.get(payout.line);
+          const transactions = add(row, 'td', group ? group.transactionMonths.join(', ') :
+            (payout.transactionMatch === 'ambiguous' ? 'Ambiguous groups' : 'Unmatched'));
+          if (group) add(transactions, 'div', `ID ${group.payoutId}`, 'exception-meta');
+          if (payout.transactionMatch === 'review') add(transactions, 'div', 'Group needs review', 'exception-meta');
+          if (payout.transactionMonthBoundary) add(transactions, 'div', 'Crosses month', 'month-note');
+          const bank = bankByLine.get(payout.bankLine);
+          const bankCell = add(row, 'td', bank ? bank.date : matchLabels[payout.bankMatch]);
+          if (bank) {
+            add(bankCell, 'div', matchLabels[payout.bankMatch], 'exception-meta');
+            if (bank.reference) add(bankCell, 'div', `Ref ${bank.reference}`, 'exception-meta');
+          }
+          if (payout.bankMonthBoundary) add(bankCell, 'div', 'Crosses month', 'month-note');
+        }
+        if (!result.payouts.length) {
+          const cell = add(add(timeline, 'tr'), 'td', 'No payout rows in this export.');
+          cell.colSpan = 5;
+        }
+        report.hidden = false;
+        status.textContent = `${source} checked. ${counts.reviewItems} review items. ${counts.linkedGroups} linked transaction groups.`;
+      }
+
+      function showError(error) {
+        reset(error.message);
+        status.setAttribute('data-error', '');
+      }
+
+      for (const input of inputs) {
+        input.addEventListener('change', () => reset('Files changed. Run preflight to view results.'));
+      }
+      byId('clear').addEventListener('click', () => {
+        for (const input of inputs) input.value = '';
+        reset('Files and results cleared.');
+      });
+      byId('demo').addEventListener('click', () => {
+        for (const input of inputs) input.value = '';
+        reset('Checking synthetic exports…');
+        try {
+          render(PayoutPreflight.reconcile(PayoutPreflightDemo), 'Synthetic sample');
+        } catch (error) {
+          showError(error);
+        }
+      });
+      run.addEventListener('click', async () => {
+        reset('Reading your exports…');
+        const version = runVersion;
+        const files = inputs.map((input) => input.files[0]);
+        if (files.some((file) => !file)) {
+          showError(new Error('Choose a payout list, a transactions CSV and a bank CSV.'));
+          return;
+        }
+        run.disabled = true;
+        try {
+          const [payoutsCsv, transactionsCsv, bankCsv] = await Promise.all(files.map(async (file) => {
+            const bytes = await file.arrayBuffer();
+            try {
+              return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+            } catch {
+              throw new Error(`${file.name}: expected UTF-8 CSV text.`);
+            }
+          }));
+          if (version !== runVersion) return;
+          render(PayoutPreflight.reconcile({ payoutsCsv, transactionsCsv, bankCsv }), 'Selected files');
+        } catch (error) {
+          if (version === runVersion) showError(error);
+        } finally {
+          if (version === runVersion) run.disabled = false;
+        }
+      });
+      byId('download').addEventListener('click', () => {
+        if (!currentReport) return;
+        const url = URL.createObjectURL(new Blob([JSON.stringify(currentReport, null, 2)], {
+          type: 'application/json',
+        }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'payout-preflight-report.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+    })();
+  </script>
+</body>
+</html>
