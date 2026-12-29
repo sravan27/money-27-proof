@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Shopify Payments Payout Preflight</title>
+  <meta name="description" content="Free, local-only preflight for Shopify Payments payout and transaction CSVs against bank deposits. Flag ambiguous matches, refunds, adjustments and month-end timing before bookkeeping review.">
+  <link rel="canonical" href="https://sravan27.github.io/money-27-proof/shopify-payout-preflight.html">
+  <meta property="og:title" content="Payout Preflight | Catch-up bookkeeping">
+  <meta property="og:description" content="Check your payout exports without a recurring sync or uploading bank records. Synthetic demo, conservative exception checks, downloadable JSON.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sravan27.github.io/money-27-proof/shopify-payout-preflight.html">
   <style>
     :root { color-scheme: light; --ink: #142c2b; --muted: #506562; --paper: #f3f6f2; --white: #fff; --line: #d7e0d9; --green: #175b4c; --mint: #ddf2e5; --amber: #70430c; --sand: #fff1d7; }
     *, *::before, *::after { box-sizing: border-box; }
@@ -173,6 +179,13 @@
       </div>
     </section>
   </main>
+  <section class="shell" style="margin-block:28px 18px;">
+    <div class="card" style="padding:24px;">
+      <h2 style="margin-top:0">For bookkeeping practices</h2>
+      <p>Evaluate the synthetic example before using redacted exports. Need a different bank format or an exception report for your existing cleanup workflow? I can scope a fixed-price adaptation. Keep client records on your own machine; send only a redacted header or synthetic sample initially.</p>
+      <p><a href="mailto:sravan272001@gmail.com?subject=Payout%20preflight%20workflow%20pilot">Discuss a pilot</a> · <a href="https://github.com/sravan27/money-27-proof/tree/master/reconciliation">Source and tests</a></p>
+    </div>
+  </section>
   <footer class="shell foot">Independent demo for export review. No accounting or tax advice, journal creation, automatic transaction deduplication, or QBO/Xero integration. Downloaded JSON contains source order and bank references; review and redact before sharing.</footer>
   <script src="reconciliation/engine.js"></script>
   <script src="reconciliation/fixtures/demo.js"></script>
