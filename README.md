@@ -5,6 +5,10 @@ Find and fix the hidden cost leaks in your AI coding workflow — **Claude Code,
 ### ▶ [Run the free scanner](https://sravan27.github.io/money-27-proof/agent-cost-leak-checker.html) (no login)
 Paste a public GitHub repo and get a leak score + ranked findings (context bloat, discovery churn, missing agent docs) in ~8 seconds. Nothing is uploaded — it reads the public file tree via the GitHub API in your browser.
 
+### [Quota Incident — free on-device Codex log analysis](https://sravan27.github.io/money-27-proof/quota-incident.html)
+
+Select a sessions folder or JSONL files; review idle-resume cache drops, nearby quota snapshots, and redacted support-note exports. No logs leave the browser. [Synthetic demo](https://sravan27.github.io/money-27-proof/quota-incident.html#demo) · [Python CLI and tests](https://github.com/sravan27/context-os/blob/codex-quota-incident/docs/QUOTA-INCIDENT.md).
+
 ### The 48-hour private-repo audit
 A manual audit of your real repo structure, `CLAUDE.md`/agent instructions, ignore rules, and workflow habits. You get a written report, a tuned GitHub Action cost-leak gate, and a concrete fix plan.
 
