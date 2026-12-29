@@ -1,0 +1,15 @@
+{
+  "synthetic_demo": true,
+  "items": 184,
+  "mock_quote_cents": 1840,
+  "mock_only": true,
+  "reviewer_before_blocker_http": 403,
+  "reviewer_after_blocker_http": 403,
+  "direct_upstream_with_actor_key_http": 401,
+  "upstream_requests_before_handoff": 0,
+  "former_assignee_http": 403,
+  "authorized_after_handoff_http": 200,
+  "replay_http": 409,
+  "upstream_requests_final": 1,
+  "isolation": "separate processes, same OS UID; not a sandbox or production deployment"
+}
