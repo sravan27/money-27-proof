@@ -1,0 +1,394 @@
+{
+  "snapshotKind": "partial",
+  "prior": [
+    {
+      "guid": "S1",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "party": "Synthetic Customer",
+      "docname": "DEMO-S1",
+      "docstatus": 1,
+      "payloadSignature": "{\"alterId\":10,\"currency\":\"INR\",\"date\":\"2026-12-01\",\"guid\":\"S1\",\"items\":[{\"hsn\":\"SAMPLE\",\"itemCode\":\"DEMO\",\"qty\":2,\"ratePaise\":50000}],\"party\":\"Synthetic Customer\",\"status\":\"active\",\"taxMetadata\":{\"ackNo\":\"DEMO\",\"ewayBill\":\"DEMO\",\"irn\":\"SYNTHETIC-IRN-NOT-VALID\"},\"taxes\":[{\"account\":\"Synthetic tax A\",\"amountPaise\":9000},{\"account\":\"Synthetic tax B\",\"amountPaise\":9000}],\"totalPaise\":118000,\"type\":\"sale\"}"
+    },
+    {
+      "guid": "S2",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "party": "Synthetic Customer",
+      "docname": "DEMO-S2",
+      "docstatus": 1,
+      "payloadSignature": "{\"alterId\":10,\"currency\":\"INR\",\"date\":\"2026-12-01\",\"guid\":\"S2\",\"items\":[{\"hsn\":\"SAMPLE\",\"itemCode\":\"DEMO\",\"qty\":2,\"ratePaise\":50000}],\"party\":\"Synthetic Customer\",\"status\":\"active\",\"taxMetadata\":{\"ackNo\":\"DEMO\",\"ewayBill\":\"DEMO\",\"irn\":\"SYNTHETIC-IRN-NOT-VALID\"},\"taxes\":[{\"account\":\"Synthetic tax A\",\"amountPaise\":9000},{\"account\":\"Synthetic tax B\",\"amountPaise\":9000}],\"totalPaise\":118000,\"type\":\"sale\"}"
+    },
+    {
+      "guid": "S3",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "party": "Synthetic Customer",
+      "docname": "DEMO-S3",
+      "docstatus": 1,
+      "payloadSignature": "{\"alterId\":10,\"currency\":\"INR\",\"date\":\"2026-12-01\",\"guid\":\"S3\",\"items\":[{\"hsn\":\"SAMPLE\",\"itemCode\":\"DEMO\",\"qty\":2,\"ratePaise\":50000}],\"party\":\"Synthetic Customer\",\"status\":\"active\",\"taxMetadata\":{\"ackNo\":\"DEMO\",\"ewayBill\":\"DEMO\",\"irn\":\"SYNTHETIC-IRN-NOT-VALID\"},\"taxes\":[{\"account\":\"Synthetic tax A\",\"amountPaise\":9000},{\"account\":\"Synthetic tax B\",\"amountPaise\":9000}],\"totalPaise\":118000,\"type\":\"sale\"}"
+    },
+    {
+      "guid": "S4",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "party": "Synthetic Customer",
+      "docname": "DEMO-S4",
+      "docstatus": 1,
+      "payloadSignature": "{\"alterId\":10,\"currency\":\"INR\",\"date\":\"2026-12-01\",\"guid\":\"S4\",\"items\":[{\"hsn\":\"SAMPLE\",\"itemCode\":\"DEMO\",\"qty\":2,\"ratePaise\":50000}],\"party\":\"Synthetic Customer\",\"status\":\"active\",\"taxMetadata\":{\"ackNo\":\"DEMO\",\"ewayBill\":\"DEMO\",\"irn\":\"SYNTHETIC-IRN-NOT-VALID\"},\"taxes\":[{\"account\":\"Synthetic tax A\",\"amountPaise\":9000},{\"account\":\"Synthetic tax B\",\"amountPaise\":9000}],\"totalPaise\":118000,\"type\":\"sale\"}"
+    }
+  ],
+  "vouchers": [
+    {
+      "guid": "S1",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "S1",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "R1",
+      "alterId": 1,
+      "type": "receipt",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-02",
+      "party": "Synthetic Customer",
+      "invoiceGuid": "S1",
+      "totalPaise": 59000
+    },
+    {
+      "guid": "C1",
+      "alterId": 1,
+      "type": "credit",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-03",
+      "party": "Synthetic Customer",
+      "invoiceGuid": "S1",
+      "totalPaise": -59000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": -1,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": -4500
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": -4500
+        }
+      ]
+    },
+    {
+      "guid": "J1",
+      "alterId": 1,
+      "type": "contra",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-04",
+      "totalPaise": 50000,
+      "entries": [
+        {
+          "account": "Example Bank",
+          "debitPaise": 50000,
+          "creditPaise": 0
+        },
+        {
+          "account": "Example Cash",
+          "debitPaise": 0,
+          "creditPaise": 50000
+        }
+      ]
+    },
+    {
+      "guid": "S2",
+      "alterId": 11,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-02",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "S3",
+      "alterId": 11,
+      "type": "sale",
+      "currency": "INR",
+      "status": "cancelled",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "S5",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "BAD",
+      "alterId": 10,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 100,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "CONFLICT",
+      "alterId": 8,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-01",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "CONFLICT",
+      "alterId": 8,
+      "type": "sale",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-05",
+      "party": "Synthetic Customer",
+      "totalPaise": 118000,
+      "items": [
+        {
+          "itemCode": "DEMO",
+          "qty": 2,
+          "ratePaise": 50000,
+          "hsn": "SAMPLE"
+        }
+      ],
+      "taxes": [
+        {
+          "account": "Synthetic tax A",
+          "amountPaise": 9000
+        },
+        {
+          "account": "Synthetic tax B",
+          "amountPaise": 9000
+        }
+      ],
+      "taxMetadata": {
+        "irn": "SYNTHETIC-IRN-NOT-VALID",
+        "ackNo": "DEMO",
+        "ewayBill": "DEMO"
+      }
+    },
+    {
+      "guid": "MISSING",
+      "alterId": 1,
+      "type": "receipt",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-02",
+      "party": "Synthetic Customer",
+      "invoiceGuid": "DOES-NOT-EXIST",
+      "totalPaise": 59000
+    },
+    {
+      "guid": "P1",
+      "alterId": 1,
+      "type": "payment",
+      "currency": "INR",
+      "status": "active",
+      "date": "2026-12-02",
+      "party": "Synthetic Customer",
+      "invoiceGuid": "MISSING-PURCHASE",
+      "totalPaise": 59000
+    }
+  ]
+}

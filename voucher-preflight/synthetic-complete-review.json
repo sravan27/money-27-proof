@@ -1,0 +1,202 @@
+{
+  "schema": "synthetic-v1",
+  "snapshotKind": "complete",
+  "notice": "Offline review only. Synthetic INR only (omitted currency assumes INR); no verified allocation or outstanding balance. No network, API credentials, financial posting, automatic cancel/amend or tax compliance assessment. Draft fields are illustrative, not API payloads.",
+  "counts": {
+    "BLOCK_INVALID_OR_CONFLICT": 2,
+    "REVIEW_ALLOCATION": 2,
+    "PROPOSE_DRAFT_CREATE": 2,
+    "REVIEW_DEPENDENCY": 1,
+    "REVIEW_SUPPLIER_PAYMENT": 1,
+    "NOOP": 1,
+    "REVIEW_AMEND": 1,
+    "REVIEW_CANCEL": 1,
+    "REVIEW_ABSENCE": 1
+  },
+  "rows": [
+    {
+      "guid": "BAD",
+      "alterId": null,
+      "action": "BLOCK_INVALID_OR_CONFLICT",
+      "note": "Invalid record: Item + tax total differs from stated total"
+    },
+    {
+      "guid": "C1",
+      "alterId": 1,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_ALLOCATION",
+      "note": "Invoice dependency identified, but outstanding balance, previous receipts/returns and cumulative allocation are not verified; hold for human review"
+    },
+    {
+      "guid": "CONFLICT",
+      "alterId": 8,
+      "action": "BLOCK_INVALID_OR_CONFLICT",
+      "note": "Conflicting payloads share an AlterID"
+    },
+    {
+      "guid": "J1",
+      "alterId": 1,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "PROPOSE_DRAFT_CREATE",
+      "note": "New voucher; review proposed mapping",
+      "proposal": {
+        "posting_date": "2026-12-04",
+        "docstatus": 0,
+        "review_currency": "INR",
+        "review_total_paise": 50000,
+        "source_guid": "J1",
+        "source_alter_id": 1,
+        "doctype": "Journal Entry",
+        "accounts": [
+          {
+            "account": "Example Bank",
+            "debitPaise": 50000,
+            "creditPaise": 0
+          },
+          {
+            "account": "Example Cash",
+            "debitPaise": 0,
+            "creditPaise": 50000
+          }
+        ]
+      }
+    },
+    {
+      "guid": "MISSING",
+      "alterId": 1,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_DEPENDENCY",
+      "note": "Referenced invoice not a verified submitted sale for same party; hold this voucher"
+    },
+    {
+      "guid": "P1",
+      "alterId": 1,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_SUPPLIER_PAYMENT",
+      "note": "Supplier payment mapping requires Purchase Invoice/account configuration; no executable payload"
+    },
+    {
+      "guid": "R1",
+      "alterId": 1,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_ALLOCATION",
+      "note": "Invoice dependency identified, but outstanding balance, previous receipts/returns and cumulative allocation are not verified; hold for human review"
+    },
+    {
+      "guid": "S1",
+      "alterId": 10,
+      "duplicateObservations": 1,
+      "olderVersionsObserved": 0,
+      "action": "NOOP",
+      "note": "Same normalized version and payload already recorded",
+      "priorDocname": "DEMO-S1"
+    },
+    {
+      "guid": "S2",
+      "alterId": 11,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_AMEND",
+      "note": "Changed submitted record; human review only, no cancellation or amendment executed",
+      "proposal": {
+        "posting_date": "2026-12-02",
+        "docstatus": 0,
+        "review_currency": "INR",
+        "review_total_paise": 118000,
+        "source_guid": "S2",
+        "source_alter_id": 11,
+        "doctype": "Sales Invoice",
+        "customer": "Synthetic Customer",
+        "items": [
+          {
+            "item_code": "DEMO",
+            "qty": 2,
+            "rate_paise": 50000,
+            "hsn_review": "SAMPLE"
+          }
+        ],
+        "tax_review": [
+          {
+            "account": "Synthetic tax A",
+            "amountPaise": 9000
+          },
+          {
+            "account": "Synthetic tax B",
+            "amountPaise": 9000
+          }
+        ],
+        "is_return": 0,
+        "return_against_source_guid": null,
+        "source_tax_metadata_review": {
+          "irn": "SYNTHETIC-IRN-NOT-VALID",
+          "ackNo": "DEMO",
+          "ewayBill": "DEMO"
+        }
+      },
+      "priorDocname": "DEMO-S2"
+    },
+    {
+      "guid": "S3",
+      "alterId": 11,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "REVIEW_CANCEL",
+      "note": "Explicit cancellation; human review only, no cancellation instruction",
+      "priorDocname": "DEMO-S3"
+    },
+    {
+      "guid": "S4",
+      "alterId": 10,
+      "action": "REVIEW_ABSENCE",
+      "note": "GUID absent from complete snapshot; verify export scope before any correction"
+    },
+    {
+      "guid": "S5",
+      "alterId": 10,
+      "duplicateObservations": 0,
+      "olderVersionsObserved": 0,
+      "action": "PROPOSE_DRAFT_CREATE",
+      "note": "New voucher; review proposed mapping",
+      "proposal": {
+        "posting_date": "2026-12-01",
+        "docstatus": 0,
+        "review_currency": "INR",
+        "review_total_paise": 118000,
+        "source_guid": "S5",
+        "source_alter_id": 10,
+        "doctype": "Sales Invoice",
+        "customer": "Synthetic Customer",
+        "items": [
+          {
+            "item_code": "DEMO",
+            "qty": 2,
+            "rate_paise": 50000,
+            "hsn_review": "SAMPLE"
+          }
+        ],
+        "tax_review": [
+          {
+            "account": "Synthetic tax A",
+            "amountPaise": 9000
+          },
+          {
+            "account": "Synthetic tax B",
+            "amountPaise": 9000
+          }
+        ],
+        "is_return": 0,
+        "return_against_source_guid": null,
+        "source_tax_metadata_review": {
+          "irn": "SYNTHETIC-IRN-NOT-VALID",
+          "ackNo": "DEMO",
+          "ewayBill": "DEMO"
+        }
+      }
+    }
+  ]
+}
