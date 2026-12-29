@@ -30,3 +30,5 @@ The method is open-source and benchmarked: [context-os](https://github.com/srava
 
 ---
 *Independent service. Not affiliated with, endorsed by, or sponsored by Anthropic, Cursor, or OpenAI. "Claude", "Cursor", and "Codex" are trademarks of their respective owners.*
+
+- [Agent Receipt](https://sravan27.github.io/money-27-proof/agent-receipts.html): local root/worker accounting with a matched-outcome comparison gate.
