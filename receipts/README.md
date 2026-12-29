@@ -25,3 +25,7 @@ Or pass selected JSONL files. Include all relevant root and worker files. The CL
 - The optional two-run comparison is descriptive until both outputs are independently marked passing against the same criteria. Even then, an observed difference is not a causal estimate or a guarantee of future savings.
 
 The tool is independent, not affiliated with OpenAI. For teams interested in a controlled workflow comparison and a concrete improvement, see the [private audit scope](https://sravan27.github.io/money-27-proof/agent-cost-leak-audit.html).
+
+## Real paired run
+
+[FS-Bench serial vs delegated example](../proof/agent-receipt-fs-bench/README.md): all six checkers passed; this sample favors serial execution. Includes generated outputs, hashes, and anonymous aggregate.

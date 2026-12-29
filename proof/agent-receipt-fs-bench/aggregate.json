@@ -1,0 +1,156 @@
+{
+  "source_revision": "480061f529fdf41b755e8d324f9e2733f2c35996",
+  "tasks": [
+    "t04_hls_master_playlist",
+    "t10_rtp_sequence_loss",
+    "t12_fix_segment_lookup"
+  ],
+  "same_upstream_acceptance": true,
+  "runs": {
+    "serial": {
+      "receipt": "T001",
+      "root_status": "completed",
+      "root_elapsed_seconds": 26,
+      "turns": 1,
+      "subagent_threads": 0,
+      "subagent_turns": 0,
+      "other_linked_turns": 0,
+      "completed_subagent_turns": 0,
+      "subagent_sum_seconds": 0,
+      "subagent_union_seconds": 0,
+      "parallel_overlap_seconds": 0,
+      "subagent_completions_after_root": 0,
+      "noncomplete_linked_turns": 0,
+      "root": {
+        "responses": 6,
+        "input": 85542,
+        "cached": 79678,
+        "uncached": 5864,
+        "output": 723,
+        "reasoning": 42
+      },
+      "subagent": {
+        "responses": 0,
+        "input": 0,
+        "cached": 0,
+        "uncached": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "other_linked": {
+        "responses": 0,
+        "input": 0,
+        "cached": 0,
+        "uncached": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "total": {
+        "responses": 6,
+        "input": 85542,
+        "cached": 79678,
+        "uncached": 5864,
+        "output": 723,
+        "reasoning": 42
+      },
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "outcome": "passed all three upstream checkers",
+      "mode": "serial",
+      "observed_cli_wait_calls": 0,
+      "upstream_checks_passed": 3,
+      "reported_model_effort": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "turns": 1
+        }
+      ],
+      "output_sha256": {
+        "t04_hls_master_playlist.py": "df2ebe0cf83e4b0e08c892733437b5a1a96fed3d000946e251320849fe54dfa6",
+        "t10_rtp_sequence_loss.py": "7746b8f80da9bbf066c5e25dddab6577eb7dcaedff331fc0bda0b18e0f61890e",
+        "t12_fix_segment_lookup.py": "9abbf37ce536c50d90f010953cd44ff075581771ada36347d95bf6189ae769fb"
+      }
+    },
+    "parallel": {
+      "receipt": "T002",
+      "root_status": "completed",
+      "root_elapsed_seconds": 52,
+      "turns": 4,
+      "subagent_threads": 3,
+      "subagent_turns": 3,
+      "other_linked_turns": 0,
+      "completed_subagent_turns": 3,
+      "subagent_sum_seconds": 66,
+      "subagent_union_seconds": 32,
+      "parallel_overlap_seconds": 34,
+      "subagent_completions_after_root": 0,
+      "noncomplete_linked_turns": 0,
+      "root": {
+        "responses": 15,
+        "input": 241833,
+        "cached": 234244,
+        "uncached": 7589,
+        "output": 766,
+        "reasoning": 0
+      },
+      "subagent": {
+        "responses": 16,
+        "input": 247624,
+        "cached": 229185,
+        "uncached": 18439,
+        "output": 1809,
+        "reasoning": 226
+      },
+      "other_linked": {
+        "responses": 0,
+        "input": 0,
+        "cached": 0,
+        "uncached": 0,
+        "output": 0,
+        "reasoning": 0
+      },
+      "total": {
+        "responses": 31,
+        "input": 489457,
+        "cached": 463429,
+        "uncached": 26028,
+        "output": 2575,
+        "reasoning": 226
+      },
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "outcome": "passed all three upstream checkers",
+      "mode": "parallel",
+      "observed_cli_wait_calls": 7,
+      "upstream_checks_passed": 3,
+      "reported_model_effort": [
+        {
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "turns": 4
+        }
+      ],
+      "output_sha256": {
+        "t04_hls_master_playlist.py": "5ef4a84410fa41b4d8bbd6bcdbca405f0d25c0c9082749f4143ba00a2ee603c1",
+        "t10_rtp_sequence_loss.py": "2336b55b4f2d487398c34a707b76705fee85826f5fedf31119636a4a7a1de13b",
+        "t12_fix_segment_lookup.py": "7d62f51f281d82121221ee02801908c836195902c76707271f938946f8643c20"
+      },
+      "observed_spawn_configuration": {
+        "fork_turns": "none",
+        "model": "gpt-6.2-sol",
+        "reasoning_effort": "low",
+        "workers": 3
+      }
+    }
+  },
+  "caveat": "One pair, different delegation instructions; not generalized, no subscription billing claims. Both passed the three pre-authored upstream checks.",
+  "codex_version": "0.180.0-alpha.5.1",
+  "date": "2026-12-29",
+  "run_order": [
+    "serial",
+    "parallel"
+  ]
+}
