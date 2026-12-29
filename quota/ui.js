@@ -33,7 +33,7 @@ function render(r,synthetic){
   for(const e of r.candidates){
     const a=el("article"),head=el("div","incident-head"),left=el("div"),miss=el("div","miss");left.append(el("h3","",e.session+" · "+e.model),el("p","",e.comparison+" · effort "+e.effort+" · "+(e.utc||"time redacted")));miss.append(el("b","",engine.fmt(e.uncached_input)),el("small","","uncached tokens"));head.append(left,miss);
     a.append(head,el("div","gap",e.idle_minutes+" min observed gap"),bar("Before",e.previous_cache_pct),bar("After",e.current_cache_pct),bar("Follow-up",e.followup_cache_pct),el("p","small",`Input: ${engine.fmt(e.previous_input)} → ${engine.fmt(e.current_input)} tokens.`));
-    const q=el("div","quota");q.append(el("strong","","Nearby quota readings · not attributed"));
+    const q=el("div","quota");q.append(el("strong","","Nearby quota usage (% used) · not attributed"));
     if(e.quota_observations.length){const ul=el("ul");for(const v of e.quota_observations)ul.append(el("li","",`${v.window_minutes} min ${v.window} window: ${v.before_pct}% → ${v.after_pct}% (${v.observed_change_pp} pp over ${v.interval_seconds}s). ${v.observation}; ${v.scope}; ${v.other_observed_responses} other observed responses.`));q.append(ul)}else q.append(el("p","","No eligible nearby readings."));
     a.append(q);incidentEls.push(a);
   }

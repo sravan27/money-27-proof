@@ -139,7 +139,7 @@
       responses:relevant.length,modern_responses:relevant.filter(e=>e.source==="response").length,legacy_responses:relevant.filter(e=>e.source==="legacy").length,sessions:aliases.size,input_tokens:input,cached_input_tokens:cached,uncached_input_tokens:input-cached,cache_pct:input?round(100*cached/input,2):null,output_tokens:relevant.reduce((s,e)=>s+e.output,0),
       incident_candidates:candidates.length,same_reported_configuration:candidates.filter(e=>e.comparison.startsWith("same")).length,candidate_uncached_input:candidates.reduce((s,e)=>s+e.uncached_input,0),recovered_candidates:candidates.filter(e=>(e.followup_cache_pct||0)>=80).length,candidates:candidates.slice(0,25),exclusions:Object.fromEntries(Object.entries(c).filter(([,v])=>v).sort()),caveats:[
         "Local observations, not server-side billing telemetry or proof of a provider defect.",
-        "Quota readings are rounded and account-wide; other users/devices may be outside the scanned logs.",
+        "Quota readings use percent used, not percent remaining, and are rounded and account-wide; other users/devices may be outside the scanned logs.",
         "Candidates are heuristics. Cache eligibility, context changes, and unreported configuration remain uncertain.",
         "Input includes cached input. No dollar estimates; reasoning tokens are not added to output."
       ]};
@@ -151,7 +151,7 @@
       `Candidates: ${r.incident_candidates}; ${r.recovered_candidates} recovered to ≥80% in comparable follow-up responses.`,"",
       "| Thread | Gap min | Cache before | Cache after | Follow-up | Uncached input | Model / effort |","|---|---:|---:|---:|---:|---:|---|"];
     for(const e of r.candidates)lines.push(`| ${e.session}${e.utc?" "+e.utc:""} | ${e.idle_minutes} | ${e.previous_cache_pct}% | ${e.current_cache_pct}% | ${fmt(e.followup_cache_pct)} | ${fmt(e.uncached_input)} | ${e.model} / ${e.effort} |`);
-    lines.push("","## Nearby quota readings, not attributed");
+    lines.push("","## Nearby quota usage (% used), not attributed");
     for(const e of r.candidates)for(const q of e.quota_observations)lines.push(`- ${e.session}: ${q.window_minutes} min window, ${q.before_pct}% → ${q.after_pct}% (${q.observed_change_pp} pp / ${q.interval_seconds}s), ${q.observation}, ${q.scope}; ${q.other_observed_responses} other observed responses.`);
     lines.push("","## Interpretation limits",...r.caveats.map(c=>"- "+c),"","Produced locally by Context OS Quota Incident. Review before sharing.");
     return lines.join("\n")+"\n";
