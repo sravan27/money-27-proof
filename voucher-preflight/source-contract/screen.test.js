@@ -1,0 +1,20 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict'),{screen}=require('./screen'),{voucher,collection}=require('./fixtures');
+const codes=r=>r.findings.map(f=>f.code);
+test('documented shape, missing revision/cancel/currency/company and no normalization',()=>{
+ const r=screen(collection(voucher()));
+ a.equal(r.decision,'BLOCK_NORMALIZATION');a.equal(r.recordCount,1);a.equal(r.rows[0].shapeValid,true);
+ for(const c of ['MISSING_EXPLICIT_ALTER_ID','MISSING_EXPLICIT_CANCELLATION','MISSING_EXPLICIT_CURRENCY','UNVERIFIED_COMPANY_SCOPE','UNVERIFIED_COMPLETENESS'])a.ok(codes(r).includes(c));
+ a.ok(!JSON.stringify(r).includes('synthetic-guid-001'));a.ok(!('proposal'in r));
+});
+test('non-success status rejected',()=>a.ok(codes(screen({...collection(voucher()),status:'0'})).includes('UNVERIFIED_STATUS')));
+test('numeric status fails closed rather than coerced',()=>a.ok(codes(screen({...collection(voucher()),status:1})).includes('UNVERIFIED_STATUS')));
+test('collection not array',()=>a.ok(codes(screen({status:'1',data:{collection:{}}})).includes('INVALID_COLLECTION')));
+test('empty collection is not deletion',()=>a.ok(codes(screen(collection())).includes('EMPTY_COLLECTION')));
+test('duplicate GUID even with different payload',()=>a.ok(codes(screen(collection(voucher(),{...voucher(),vouchernumber:'DIFFERENT'}))).includes('DUPLICATE_GUID')));
+test('missing GUID',()=>{let v=voucher();delete v.guid;a.ok(codes(screen(collection(v))).includes('MISSING_DOCUMENTED_FIELD'))});
+test('malformed typed date and numeric amount',()=>{let v={...voucher(),date:{type:'Date',value:'20260230'},amount:{type:'Amount',value:123.45}};a.equal(screen(collection(v)).findings.filter(f=>f.code==='INVALID_DOCUMENTED_FIELD').length,2)});
+test('deletion marker is review only',()=>{let r=screen(collection({...voucher(),isdeleted:true}));a.ok(codes(r).includes('DELETION_REVIEW'));a.equal(r.decision,'BLOCK_NORMALIZATION')});
+test('candidate field spelling cannot prove supported native export',()=>{let r=screen(collection({...voucher(),alterid:{type:'Number',value:'123'},iscancelled:false,currency:'INR'}));for(const c of ['UNVERIFIED_CANDIDATE_ALTER_ID','UNVERIFIED_CANDIDATE_CANCELLATION','UNVERIFIED_CANDIDATE_CURRENCY'])a.ok(codes(r).includes(c));a.equal(r.decision,'BLOCK_NORMALIZATION')});
+test('unmapped amounts and private identifiers never echoed',()=>{let r=screen(collection({...voucher('private-guid'),amount:{type:'Amount',value:'-888.9999'}}));let out=JSON.stringify(r);a.ok(!out.includes('private-guid')&&!out.includes('888.9999'))});
+test('non-object envelope rejected',()=>a.ok(codes(screen([])).includes('INVALID_ENVELOPE')));

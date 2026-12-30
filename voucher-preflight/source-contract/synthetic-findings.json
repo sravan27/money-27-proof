@@ -1,0 +1,63 @@
+{
+  "schema": "tally-native-collection-screen-v1",
+  "decision": "BLOCK_NORMALIZATION",
+  "notice": "Shape screening only. Published 7.0 example does not establish the missing 7.2 revision/lifecycle/company contract. No ERP mapping, accounting interpretation, identity values, API payload or posting. Input contents not returned.",
+  "recordCount": 2,
+  "rows": [
+    {
+      "index": 0,
+      "shapeValid": true
+    },
+    {
+      "index": 1,
+      "shapeValid": true
+    }
+  ],
+  "findings": [
+    {
+      "code": "MISSING_EXPLICIT_ALTER_ID",
+      "path": "$.data.collection[0].alterid",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "MISSING_EXPLICIT_CANCELLATION",
+      "path": "$.data.collection[0].iscancelled",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "MISSING_EXPLICIT_CURRENCY",
+      "path": "$.data.collection[0].currency",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "MISSING_EXPLICIT_ALTER_ID",
+      "path": "$.data.collection[1].alterid",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "MISSING_EXPLICIT_CANCELLATION",
+      "path": "$.data.collection[1].iscancelled",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "MISSING_EXPLICIT_CURRENCY",
+      "path": "$.data.collection[1].currency",
+      "detail": "Required evidence absent; published collection sample does not establish this field or spelling"
+    },
+    {
+      "code": "UNVERIFIED_COMPANY_SCOPE",
+      "path": "$.data.metadata",
+      "detail": "Published response lacks company GUID/name; verify stable company identity separately. Request company selection is not response proof."
+    },
+    {
+      "code": "UNVERIFIED_COMPLETENESS",
+      "path": "$.data.collection",
+      "detail": "No verified extraction scope, page/count coverage or complete-snapshot boundary."
+    },
+    {
+      "code": "UNVERIFIED_ACCOUNTING_MAPPING",
+      "path": "$.data.collection",
+      "detail": "No approved currency, ledger/customer/party, invoice-reference, tax/HSN/IRN mappings or allocation state."
+    }
+  ]
+}

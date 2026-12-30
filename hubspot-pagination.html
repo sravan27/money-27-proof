@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HubSpot pagination preflight · Synthetic verifier</title>
+<style>
+*{box-sizing:border-box}:root{font:16px/1.55 system-ui,sans-serif;color:#183331;background:#f1f6f3}body{margin:0}main{max-width:1060px;margin:auto;padding:40px 22px}h1{font-size:clamp(2.4rem,5vw,3.9rem);line-height:1.05;letter-spacing:-.05em;margin:10px 0 16px}h2{font-size:1.25rem;margin:0 0 12px}.eyebrow{font-size:.78rem;font-weight:700;color:#32756a;letter-spacing:.1em;text-transform:uppercase}.panel{background:#fff;border:1px solid #d3e2da;border-radius:14px;padding:25px;margin:18px 0}.notice{background:#fcefd9;padding:15px;border-left:4px solid #b07923;margin:18px 0}.buttons{display:flex;flex-wrap:wrap;gap:8px}button{background:#28675e;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}button.secondary{background:#e7f0eb;color:#245d55}textarea{width:100%;min-height:210px;padding:14px;border:1px solid #b8cdc5;border-radius:8px;margin:14px 0;font:12px ui-monospace,monospace}#status{font-size:1.35rem;font-weight:750;letter-spacing:.01em}.metric{display:inline-block;background:#eaf1ee;border-radius:10px;padding:10px 15px;margin:4px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px ui-monospace,monospace;max-height:330px;overflow:auto;background:#edf3ef;padding:15px;border-radius:8px}p{margin:8px 0 20px}.green{color:#246b50}.red{color:#a54c2d}small{color:#52665d}button:focus-visible,textarea:focus-visible{outline:3px solid #d5b36a}
+</style><main>
+<div class="eyebrow">Offline response verifier • synthetic only</div><h1>100 contacts ≠ a<br>complete export.</h1><p>Check a recorded HubSpot cursor sequence before a FileMaker import can mistake an API error or repeated cursor for its last successful page.</p>
+<div class="notice"><strong>Scope:</strong> fabricated API response examples only. No network, credentials, FileMaker plug-in, account access, retry or CRM writes. A valid terminal page proves the supplied history ended. It does not authenticate the recording or prove a live account is complete.</div>
+<section class="panel"><h2>1 · Select a scenario</h2><div class="buttons"><button data-case="success">100 + 1 records</button><button data-case="limited" class="secondary">429 · retry hint</button><button data-case="error" class="secondary">401 · rejected</button><button data-case="drift" class="secondary">Duplicate with drift</button><button data-case="incomplete" class="secondary">Missing last page</button></div><label for="input"><small>Edit the synthetic response envelope if you want to try another case. Keep endpoint and query identical on every recorded frame.</small></label><textarea id="input" spellcheck="false"></textarea><button id="verify">Verify recorded pages</button> <button id="resume" class="secondary">Simulate resume after 429</button><p id="error" role="alert"></p></section>
+<section class="panel" aria-live="polite"><h2>2 · Export readiness</h2><div id="status"></div><p id="reason"></p><div id="metrics"></div><h3>Checkpoints / page decisions</h3><pre id="events"></pre><details><summary>Inspect exact JSON report</summary><pre id="output"></pre></details></section>
+<footer><small>FileMaker version 26 is not installed or tested. Handoff notes and primary source references are in README.md.</small></footer></main>
+<script>/* Synthetic-only verifier for recorded HubSpot list API responses. No network. */
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PageVerifier=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+'use strict';
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const cursor=x=>typeof x==='string'&&x.length>0&&x===x.trim();
+const stable=x=>Array.isArray(x)?'['+x.map(stable).join(',')+']':obj(x)?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}':JSON.stringify(x);
+const validRecord=r=>obj(r)&&cursor(r.id)&&obj(r.properties)&&Object.values(r.properties).every(v=>v===null||typeof v==='string');
+const validQuery=q=>obj(q)&&Number.isInteger(q.limit)&&q.limit>=1&&q.limit<=100&&typeof q.archived==='boolean'&&!own(q,'after')&&Object.values(q).every(v=>v===null||['string','boolean','number'].includes(typeof v)||(Array.isArray(v)&&v.every(x=>typeof x==='string')));
+const copy=x=>JSON.parse(JSON.stringify(x));
+function retryHint(headers, observedAt){
+ if(!obj(headers))return null;
+ const key=Object.keys(headers).find(k=>k.toLowerCase()==='retry-after');
+ if(!key)return null;
+ const v=headers[key];
+ if(typeof v!=='string')return {raw:null,seconds:null,valid:false};
+ if(/^\d+$/.test(v)&&Number.isSafeInteger(Number(v)))return {raw:v,seconds:Number(v),valid:true};
+ const d=Date.parse(v),start=Date.parse(observedAt);
+ if(/^[A-Za-z]{3}, \d{2} [A-Za-z]{3} \d{4} \d\d:\d\d:\d\d GMT$/.test(v)&&Number.isFinite(d)&&Number.isFinite(start)&&new Date(d).toUTCString()===v) return {raw:v,seconds:Math.max(0,Math.ceil((d-start)/1000)),valid:true};
+ return {raw:v,seconds:null,valid:false};
+}
+function verify(input){
+ if(!obj(input)||!['contacts','companies'].includes(input.endpoint)||!validQuery(input.query)||!Array.isArray(input.frames))throw new TypeError('Expected endpoint (contacts/companies), query (limit/archived and captured parameters), and frames array');
+ const endpoint=input.endpoint,query=copy(input.query);
+ const cp=input.checkpoint;
+ let expected=null,accepted=[],all=new Map(),finished=false,acceptedFrames=[];
+ if(cp!==undefined){
+   if(!obj(cp)||cp.schema!=='offline-page-review-v2'||cp.endpoint!==endpoint||!validQuery(cp.query)||stable(cp.query)!==stable(query)||!Array.isArray(cp.frames)||cp.frames.length<1||!cursor(cp.nextAfter))throw new TypeError('Invalid synthetic checkpoint');
+   const prior=verify({endpoint,query,frames:cp.frames});
+   if(prior.status!=='INCOMPLETE'||!prior.checkpoint||prior.checkpoint.nextAfter!==cp.nextAfter||prior.acceptedPageCount!==cp.frames.length)throw new TypeError('Checkpoint history must replay as an accepted nonterminal cursor chain');
+   expected=cp.nextAfter;
+   acceptedFrames=copy(cp.frames);
+   for(const f of acceptedFrames){
+     accepted.push(f.requestAfter);
+     const b=typeof f.body==='string'?JSON.parse(f.body):f.body;
+     for(const r of b.results)all.set(r.id,copy(r));
+   }
+ }
+ const events=[];
+ function finish(status,reason,detail={}){
+  const complete=status==='COMPLETE';
+  return {schema:'offline-page-review-v2',endpoint,query,status,complete,reason,...detail,acceptedPageCount:accepted.length,stagedRecordCount:all.size,completeRecordCount:complete?all.size:null,events,checkpoint:!complete&&expected!==null&&!finished?{schema:'offline-page-review-v2',endpoint,query,nextAfter:expected,frames:copy(acceptedFrames)}:null,completeRecords:complete?[...all.values()]:null,notice:'Synthetic recorded-response verifier only. No external requests, retries, credentials or FileMaker writes. COMPLETE means supplied frame history (including checkpoint replay) ended in a valid terminal page. Capture provenance and query metadata are operator assertions, not authenticated; no live-account completeness guarantee.'}
+ }
+ for(let ix=0;ix<input.frames.length;ix++){
+  const f=input.frames[ix],fail=(code,note,detail={})=>{events.push({frame:ix+1,action:code,note});return finish(code,note,{failedFrame:ix+1,...detail})};
+  if(finished)return fail('BLOCK_EXTRA_FRAME','Additional response supplied after terminal page');
+  if(!obj(f)||f.endpoint!==endpoint||!validQuery(f.query)||stable(f.query)!==stable(query))return fail('BLOCK_REQUEST_IDENTITY','Recorded endpoint/query does not match the reviewed stream');
+  if(!own(f,'requestAfter')||f.requestAfter!==expected)return fail('BLOCK_REQUEST_CURSOR','Recorded request cursor does not match checkpoint');
+  if(!Number.isInteger(f.httpStatus)||f.httpStatus<100||f.httpStatus>599)return fail('BLOCK_STATUS','Missing or invalid HTTP status');
+  if(f.httpStatus===429)return fail('PAUSE_RATE_LIMIT','429 response. No automatic retry; resume only with same cursor after operator review.',{retryAfter:retryHint(f.headers,f.observedAt)});
+  if(f.httpStatus!==200)return fail('BLOCK_HTTP','Expected HTTP 200; error response cannot be terminal',{httpStatus:f.httpStatus});
+  let body=f.body;
+  if(typeof body==='string'){try{body=JSON.parse(body)}catch{return fail('BLOCK_BODY','Response is not valid JSON')}}
+  if(!obj(body)||!Array.isArray(body.results)||own(body,'status')||own(body,'error')||own(body,'errors')||own(body,'category')||own(body,'message')||own(body,'total'))return fail('BLOCK_BODY','Expected success envelope with results array, not error envelope');
+  if(body.results.length>query.limit||body.results.some(r=>!validRecord(r)))return fail('BLOCK_RECORD','Invalid record ID/properties or page exceeds the recorded request limit');
+  let next=null;
+  if(own(body,'paging')){
+   if(!obj(body.paging)||!obj(body.paging.next)||!cursor(body.paging.next.after))return fail('BLOCK_PAGING','Paging is present but next.after is absent or malformed');
+   next=body.paging.next.after;
+   if(next===expected||accepted.includes(next))return fail('BLOCK_CURSOR_LOOP','Cursor repeats an already requested page');
+   if(body.results.length===0)return fail('BLOCK_EMPTY_NONTERMINAL','Empty page advertises continuation; verify source response');
+  }
+  // Evaluate whole page before advancing: no half-page acceptance or silent duplicate collapse.
+  const seen=new Map();
+  for(const r of body.results){
+   const old=seen.get(r.id)||all.get(r.id);
+   if(old)return fail(stable(old)===stable(r)?'BLOCK_DUPLICATE_ID':'BLOCK_PAYLOAD_DRIFT',stable(old)===stable(r)?'Duplicate record ID across or within pages; omission cannot be ruled out':'Same ID has conflicting payload; review source snapshot', {recordId:r.id});
+   seen.set(r.id,r);
+  }
+  for(const r of body.results)all.set(r.id,copy(r));
+  accepted.push(expected);acceptedFrames.push(copy(f));
+  events.push({frame:ix+1,action:'ACCEPT_PAGE',records:body.results.length,nextAfter:next});
+  expected=next;
+  if(next===null)finished=true;
+ }
+ if(finished)return finish('COMPLETE','Valid HTTP 200 success envelope with no paging field, after a verified cursor chain');
+ return finish('INCOMPLETE','No valid terminal page. Staged records are not a complete export');
+}
+return {verify,retryHint};
+});
+</script><script>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.PageFixtures=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ const record=i=>({id:String(i),createdAt:'2026-12-01T10:00:00Z',updatedAt:'2026-12-01T10:00:00Z',archived:false,properties:{firstname:'Synthetic',lastname:'Contact '+i,email:'sample'+i+'@example.invalid'}});
+ const query={limit:100,archived:false};
+ const page=(requestAfter,results,next,endpoint='contacts')=>({endpoint,query,requestAfter,httpStatus:200,body:next===undefined?{results}:{results,paging:{next:{after:next}}}});
+ const first=page(null,Array.from({length:100},(_,i)=>record(i+1)),'opaque-100');
+ const last=page('opaque-100',[record(101)]);
+ const examples={
+   success:{endpoint:'contacts',query,frames:[first,last]},
+   limited:{endpoint:'contacts',query,frames:[first,{endpoint:'contacts',query,requestAfter:'opaque-100',httpStatus:429,headers:{'Retry-After':'12'},observedAt:'2026-12-29T10:00:00Z',body:{status:'error',message:'Synthetic limit'}}]},
+   error:{endpoint:'contacts',query,frames:[first,{endpoint:'contacts',query,requestAfter:'opaque-100',httpStatus:401,body:{status:'error',message:'Synthetic denied'}}]},
+   drift:{endpoint:'contacts',query,frames:[first,page('opaque-100',[{...record(100),properties:{firstname:'Changed'}}])]},
+   incomplete:{endpoint:'contacts',query,frames:[first]}
+ };
+ return {record,page,first,last,examples,query};
+});
+</script><script>
+(()=>{const $=id=>document.getElementById(id);let result=null;
+function show(){try{result=PageVerifier.verify(JSON.parse($('input').value));$('error').textContent='';$('status').textContent=result.status.replaceAll('_',' ');$('status').className=result.complete?'green':'red';$('reason').textContent=result.reason;$('metrics').replaceChildren();for(const [name,v] of [['Accepted pages',result.acceptedPageCount],['Staged records',result.stagedRecordCount],['Complete records',result.completeRecordCount??'NOT ESTABLISHED'],['Retry after',result.retryAfter?.seconds!=null?result.retryAfter.seconds+'s':'—']]){const span=document.createElement('span');span.className='metric';span.textContent=name+': '+v;$('metrics').append(span)}$('events').textContent=JSON.stringify({events:result.events,nextAfter:result.checkpoint?.nextAfter??null},null,2);$('output').textContent=JSON.stringify(result,null,2);$('resume').disabled=!(result.status==='PAUSE_RATE_LIMIT'&&result.checkpoint?.nextAfter==='opaque-100'&&result.endpoint==='contacts'&&JSON.stringify(result.checkpoint.frames)===JSON.stringify([PageFixtures.first])&&JSON.stringify(result.query)===JSON.stringify(PageFixtures.query));}
+catch(e){result=null;$('error').textContent=e.message;$('status').textContent='INVALID INPUT';$('reason').textContent='';$('metrics').replaceChildren();$('events').textContent='';$('output').textContent='';$('resume').disabled=true;}}
+function load(name){$('input').value=JSON.stringify(PageFixtures.examples[name],null,2);show();}
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.case)));$('verify').addEventListener('click',show);$('resume').addEventListener('click',()=>{if(!result?.checkpoint||$('resume').disabled)return;$('input').value=JSON.stringify({endpoint:'contacts',query:PageFixtures.query,checkpoint:result.checkpoint,frames:[PageFixtures.last]},null,2);show();});
+load('success');})();
+</script></html>
